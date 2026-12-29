@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Luster Drinks | Launching 2027</title>
+<meta name="description-extra" content="An animated, interactive website for the Luster Drinks beverage brand, with a flavour switcher and a mood-based flavour finder. Visitors see Orange, Cola and Lemon-Lime bottles, open product pages, view a launch countdown and try sign-up and enquiry forms that run in demo mode.">
+<meta name="description" content="Luster Drinks is a new beverage brand from two young founders, launching in 2027. Join the list to hear first.">
+<meta property="og:title" content="Luster Drinks | Launching 2027">
+<meta property="og:description" content="Something refreshing is coming.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Syne:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070d;--panel:#121725;--ink:#fff;--mute:#bcc3d4;--coral:#ffd60a;--mango:#ffd60a;--mint:#a6e22e;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Syne,system-ui,sans-serif;line-height:1.05;font-weight:800;overflow-wrap:anywhere}
+h2{font-size:clamp(2.2rem,6vw,4.5rem);margin-bottom:24px}
+h3{font-size:1.5rem}
+a{color:inherit}
+p{max-width:60ch;color:var(--mute)}
+header{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 6vw 16px;background:#05070dcc;backdrop-filter:blur(12px)}
+.logo{text-decoration:none;font-size:1.1rem}
+nav{display:flex;gap:28px}
+nav a,footer a{text-decoration:none}
+nav a:hover,footer a:hover{color:var(--mango)}
+#menu{display:none;background:none;border:1px solid #fff4;color:inherit;border-radius:99px;padding:6px 16px}
+section{padding:110px 6vw}
+.btn{display:inline-block;border:0;border-radius:99px;padding:14px 28px;background:var(--mango);color:#1d0d05;font:600 1rem Manrope,sans-serif;cursor:pointer;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px #ffbd4550}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.hero{min-height:100svh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:32px;background:radial-gradient(circle at 75% 45%,#ffd60a30,transparent 38%),radial-gradient(circle at 90% 85%,#1e5bff30,transparent 35%)}
+.hero h1{font-size:clamp(2.8rem,7vw,6.5rem);margin:12px 0 20px}
+.brand{font:800 clamp(1.2rem,3vw,2rem) Syne,sans-serif;color:var(--coral)}
+.bottle{--c:var(--coral);width:min(260px,60%);margin:auto;display:block;filter:drop-shadow(0 30px 40px #0009)}
+.hero .bottle{animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px) rotate(2deg)}}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.art{min-height:480px;border-radius:240px 240px 12px 12px;background:linear-gradient(160deg,var(--coral),#8a5a00 55%,var(--bg));display:grid;place-items:center;position:relative;overflow:hidden}
+.art img{position:absolute;width:100%;height:100%;object-fit:cover}
+.steps{list-style:none;margin-top:32px}
+.steps li{border-top:1px solid #fff2;padding:18px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.card{text-decoration:none;background:var(--panel);border-radius:24px;overflow:hidden;transition:transform .3s}
+.card:hover{transform:translateY(-8px)}
+.shot{padding:40px;background:radial-gradient(circle,color-mix(in srgb,var(--c) 55%,transparent),transparent 70%)}
+.shot .bottle{width:130px;transition:transform .4s}
+.card:hover .bottle{transform:rotate(-6deg) scale(1.06)}
+.info{padding:24px}
+.two{background:var(--coral);color:#210b18}
+.two h2{font-size:clamp(3rem,11vw,9rem)}
+.two p{color:#210b18}
+.center{text-align:center}
+.center p{margin-inline:auto}
+#count{display:flex;justify-content:center;gap:clamp(12px,4vw,56px);margin:40px 0}
+#count b{display:block;font:800 clamp(2.2rem,8vw,6rem) Syne,sans-serif;font-variant-numeric:tabular-nums}
+form{display:grid;gap:14px;width:100%;max-width:520px}
+.center form{margin:0 auto 20px}
+label{display:grid;gap:4px;text-align:left}
+input,textarea{width:100%;background:var(--panel);border:1px solid #fff3;border-radius:12px;padding:13px;color:inherit;font:inherit}
+[aria-invalid=true]{border-color:var(--coral)}
+.msg{color:var(--mint);min-height:1.5em}
+footer{padding:48px 6vw;border-top:1px solid #fff2;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer div{display:flex;flex-wrap:wrap;gap:20px}
+#page{display:none;min-height:100vh;padding-top:130px}
+.sub #home{display:none}
+.sub #page{display:block}
+@media(max-width:900px){.hero,.split{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.hero{padding-top:100px;text-align:center}.hero p{margin-inline:auto}
+#menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:24px 6vw}nav.open{display:flex}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.hero img.hp{width:100%;border-radius:24px;display:block}
+.logoimg{width:min(360px,80%);mix-blend-mode:screen}
+.shot img.bottle{width:100%;height:420px;object-fit:contain;filter:none;border-radius:16px}
+.shot{padding:20px}
+@media(max-width:900px){.hero .logoimg{margin:auto}}
+.wordmark{font:italic 800 clamp(2.8rem,6vw,5rem)/.8 Syne,sans-serif}
+.wordmark span{display:block;color:var(--mango);font-size:.45em;margin:12px 0 0 2.6em}
+.trio{display:flex;align-items:flex-end;justify-content:center}
+.trio .bottle{width:34%;animation:float 7s ease-in-out infinite}
+.trio .bottle:nth-child(2){width:44%;margin:0 -4%;z-index:1;animation-delay:-2s}
+.trio .bottle:nth-child(3){animation-delay:-4s}
+.shot img.bottle,.shot svg.bottle{height:420px;width:100%}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--mango);transform-origin:left;transform:scaleX(0);z-index:20}
+#fizz{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8;opacity:.35}
+.hero{background:radial-gradient(circle at 72% 48%,color-mix(in srgb,var(--mango) 38%,transparent),transparent 45%);transition:background .5s}
+.picks{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.picks button{border:1px solid #fff4;background:#ffffff0d;color:var(--ink);border-radius:99px;padding:10px 20px;font:600 .95rem Manrope,sans-serif;cursor:pointer}
+.picks button[aria-pressed=true]{background:var(--mango);color:#0a0a0a;border-color:var(--mango)}
+.trio .bottle{width:30%!important;margin:0 -2%!important;opacity:.55;transition:width .5s,opacity .5s}
+.trio .bottle.on{width:48%!important;opacity:1;z-index:2}
+.tape{overflow:hidden;background:var(--mango);color:#090909;font:800 1.8rem Syne,sans-serif;white-space:nowrap;padding:16px 0}
+.tape div{display:inline-block;animation:run 24s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+.js-r{opacity:0;translate:0 40px;transition:opacity .8s,translate .8s}
+.js-r.seen{opacity:1;translate:0}
+#result{max-width:320px;margin:30px auto 0}
+@media(max-width:900px){.picks{justify-content:center}}
+</style>
+</head>
+<body>
+<div id="bar"></div><canvas id="fizz" aria-hidden="true"></canvas>
+<header>
+  <a class="logo" href="#top" data-brand></a>
+  <button id="menu" aria-expanded="false">Menu</button>
+  <nav><a href="#story">Our Story</a><a href="#products">Products</a><a href="#finder">Flavour Finder</a><a href="#philosophy">Philosophy</a><a href="#launch">Launch</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="home">
+<section class="hero" id="top">
+  <div>
+    <div class="wordmark">Luster<span>Drinks</span></div>
+    <h1>A New Taste. A New Beginning.</h1>
+    <p>Something refreshing is coming.</p><br>
+    <a class="btn" href="#story">Discover Our Story</a>
+    <div class="picks" id="picks" aria-label="Choose a flavour"></div>
+    <p style="margin-top:24px">Coming soon in 2027</p>
+  </div>
+  <div class="trio" id="trio"></div>
+</section>
+
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
+<section id="story" class="split">
+  <div class="art" id="editorial" role="img" aria-label="Luster Drinks bottle"><div data-bottle="#e3262f"></div></div>
+  <div>
+    <h2>Two founders, starting from zero</h2>
+    <p><span data-f="0"></span> and <span data-f="1"></span> are two young entrepreneurs building <span data-brand></span>: a drinks brand with a modern, premium and youthful point of view.</p>
+    <ol class="steps">
+      <li><h3>The spark</h3><p>A shared wish to make a drink brand that feels like their generation.</p></li>
+      <li><h3>The build</h3><p>Shaping the name, the look and the range, one decision at a time.</p></li>
+      <li><h3>The launch</h3><p>Bringing it into the world in 2027.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="products">
+  <h2>Meet the range</h2>
+  <p>A first look at our concepts. Orange, Cola and Lemon-Lime. Packaging may change before launch.</p>
+  <div class="grid" id="cards"></div>
+</section>
+
+<section id="finder" class="center">
+  <h2>Find your flavour</h2>
+  <p>What’s your mood right now?</p>
+  <div class="picks" style="justify-content:center" id="moods"><button data-i="0">Sunny</button><button data-i="1">Classic</button><button data-i="2">Fresh</button></div>
+  <div id="result" aria-live="polite"></div>
+</section>
+
+<section id="philosophy" class="two">
+  <h2>Two Minds. One Mission.</h2>
+  <div class="split">
+    <p><strong>Vision.</strong> To build a beverage brand people are glad to be seen with and happy to come back to.</p>
+    <p><strong>Creativity and ambition.</strong> Two perspectives, one table. We question the usual, sweat the details and aim well beyond our first bottle.</p>
+  </div>
+</section>
+
+<section id="launch" class="center">
+  <h2>Launching 2027</h2>
+  <p>Leave your email and hear the news first.</p>
+  <div id="count" aria-label="Countdown to launch"></div>
+  <form id="signup" novalidate>
+    <label>Email address<input type="email" name="email" required autocomplete="email"></label>
+    <button class="btn">Notify me</button>
+    <p class="msg" role="status"></p>
+  </form>
+  <a class="btn" id="wa" href="#launch">Chat on WhatsApp</a>
+  <p class="msg" id="wamsg" role="status"></p>
+</section>
+
+<section id="contact" class="split">
+  <div>
+    <h2>Let’s talk business</h2>
+    <p>Retail, distribution, partnerships and press enquiries.</p>
+    <p>Email: <a data-email></a><br>Phone: <span data-phone></span><br>Instagram: <a data-ig target="_blank" rel="noopener">Follow us</a></p>
+  </div>
+  <form id="enquiry" novalidate>
+    <label>Name<input name="name" required></label>
+    <label>Email<input type="email" name="email" required></label>
+    <label>Company (optional)<input name="company"></label>
+    <label>Message<textarea name="message" rows="4" required minlength="10"></textarea></label>
+    <button class="btn">Send enquiry</button>
+    <p class="msg" role="status"></p>
+  </form>
+</section>
+</main>
+
+<section id="page"></section>
+
+<footer>
+  <a class="logo" href="#top" data-brand></a>
+  <div><a href="#story">Our Story</a><a href="#products">Products</a><a href="#contact">Contact</a><a data-ig target="_blank" rel="noopener">Instagram</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms &amp; Conditions</a></div>
+</footer>
+
+<script>
+// EDIT YOUR DETAILS HERE
+const CONFIG = {
+  brand: "Luster Drinks",
+  founders: ["Founder 1", "Founder 2"],
+  launch: "2027-06-01T00:00:00",   // provisional date
+  email: "hello@yourdomain.com",
+  phone: "[Phone number]",
+  instagram: "https://instagram.com/",
+  whatsapp: "",                    // digits with country code
+  formEndpoint: "",                // e.g. your Formspree URL; empty = demo mode
+  editorialPhoto: ""               // image path or URL
+};
+const PRODUCTS = [
+  {id:"orange", name:"Orange", flavour:"Zesty Freshness", color:"#ff8a00", text:"The bright one in the Luster line-up.", photo:""},
+  {id:"cola", name:"Cola", flavour:"Classic Refreshment", color:"#e3262f", text:"The classic at the centre of the range.", photo:""},
+  {id:"lemon-lime", name:"Lemon-Lime", flavour:"Cooler. Fresher.", color:"#7ed321", text:"The sharp, green one in the line-up.", photo:""}
+];
+
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+// Reusable bottle artwork drawn in SVG
+let uid = 0;
+const bottle = (c, label="Luster Drinks bottle", photo="") => {
+  if (photo) return `<img class="bottle" src="${photo}" alt="${label}">`;
+  const i = "b" + (++uid);
+  const name = c === "#e3262f" ? "COLA" : c === "#7ed321" ? "LEMON-LIME" : "ORANGE";
+  const liquid = name === "COLA" ? "#5a1a0c" : c;
+  const body = "M76 62h48v62c0 40 46 54 46 112v252q0 30-30 30H60q-30 0-30-30V236c0-58 46-72 46-112z";
+  const drops = Array.from({length:70}, (_,n) => {
+    const x = 40 + (n*47) % 120, y = 210 + (n*83) % 290, r = 1 + (n%4)*.7;
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".45"/>`;
+  }).join("");
+  return `<svg class="bottle" viewBox="0 0 200 540" role="img" aria-label="${label}">
+  <defs><linearGradient id="${i}"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset=".22" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></linearGradient>
+  <clipPath id="${i}c"><path d="${body}"/></clipPath></defs>
+  <ellipse cx="100" cy="524" rx="86" ry="11" fill="${c}" opacity=".35"/>
+  <path d="${body}" fill="#cfe8ff" opacity=".25"/>
+  <g clip-path="url(#${i}c)"><rect y="112" width="200" height="420" fill="${liquid}"/>
+  <path d="M0 114q50 8 100 0t100 0" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/>
+  <rect width="200" height="540" fill="url(#${i})"/></g>
+  ${drops}
+  <path d="M30 284q70-16 140 0v142q-70 16-140 0z" fill="#080a10"/>
+  <path d="M46 320q46-36 106-22" stroke="#ffd60a" stroke-width="4" fill="none"/>
+  <path d="M155 282l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#ffd60a"/>
+  <g text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-style="italic">
+  <text x="100" y="350" font-size="33" fill="#fff">Luster</text><text x="122" y="372" font-size="18" fill="#ffd60a">Drinks</text>
+  <text x="100" y="408" font-size="15" fill="#fff" font-style="normal">${name}</text></g>
+  <path d="M30 418q80 16 140-20v28q-70 16-140 0z" fill="${c}"/>
+  <path d="M48 250v228" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".35"/>
+  <rect x="68" y="20" width="64" height="44" rx="7" fill="#10131c"/>
+  <path d="M76 26v32M86 26v32M114 26v32M124 26v32" stroke="#fff" opacity=".15" stroke-width="3"/>
+  <text x="100" y="47" font-size="13" fill="#fff" text-anchor="middle" font-family="Syne,sans-serif">Luster</text></svg>`;
+};
+
+const card = p => `<a class="card" href="#product-${p.id}" style="--c:${p.color}">
+  <div class="shot">${bottle(p.color, p.name, p.photo)}</div>
+  <div class="info"><h3>${p.name}</h3><p>${p.flavour}</p><p>${p.text}</p><p><u>View details</u></p></div></a>`;
+
+$$("[data-brand]").forEach(e => e.textContent = CONFIG.brand);
+$$("[data-f]").forEach(e => e.textContent = CONFIG.founders[e.dataset.f]);
+$$("[data-bottle]").forEach(e => e.innerHTML = bottle(e.dataset.bottle));
+$$("[data-ig]").forEach(e => e.href = CONFIG.instagram);
+$("[data-email]").textContent = CONFIG.email;
+$("[data-email]").href = "mailto:" + CONFIG.email;
+$("[data-phone]").textContent = CONFIG.phone;
+$("#trio").innerHTML = [PRODUCTS[0],PRODUCTS[1],PRODUCTS[2]].map(p => bottle(p.color, p.name)).join("");
+$("#cards").innerHTML = PRODUCTS.map(card).join("");
+if (CONFIG.editorialPhoto) $("#editorial").innerHTML = `<img src="${CONFIG.editorialPhoto}" alt="The founders">`;
+
+const LEGAL = {
+  privacy: ["Privacy Policy", "Draft for legal review. We collect the details you submit in our forms so we can reply to you and send launch news. You can ask us to access or delete your data by emailing " + CONFIG.email + "."],
+  terms: ["Terms & Conditions", "Draft for legal review. This website previews an upcoming brand. Product names, visuals and dates are provisional and are not an offer for sale."]
+};
+
+function route() {
+  const h = location.hash.slice(1);
+  const p = PRODUCTS.find(x => h === "product-" + x.id);
+  const legal = LEGAL[h];
+  const wasSub = document.body.classList.contains("sub");
+  document.body.classList.toggle("sub", !!(p || legal));
+  if (p) $("#page").innerHTML = `<div class="split" style="--c:${p.color}">
+    <div class="shot">${bottle(p.color, p.name, p.photo)}</div>
+    <div><h2>${p.name}</h2><h3>${p.flavour}</h3><p>${p.text}</p>
+    <p>Ingredients, size and nutrition details will be shared once confirmed.</p><br>
+    <a class="btn" href="#launch">Get launch news</a> <a href="#products">Back to products</a></div></div>`;
+  if (legal) $("#page").innerHTML = `<h2>${legal[0]}</h2><p>${legal[1]}</p><br><a class="btn" href="#top">Back to home</a>`;
+  if (p || legal) scrollTo({top:0, behavior:"instant"});
+  else if (wasSub) document.getElementById(h || "top")?.scrollIntoView();
+}
+addEventListener("hashchange", route);
+route();
+
+const menu = $("#menu"), nav = $("nav");
+const setMenu = open => { nav.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); };
+menu.onclick = () => setMenu(!nav.classList.contains("open"));
+nav.onclick = () => setMenu(false);
+
+function tick() {
+  let s = Math.max(0, Math.floor((new Date(CONFIG.launch) - Date.now()) / 1000));
+  const parts = [["Days",86400],["Hours",3600],["Minutes",60],["Seconds",1]].map(([n,v]) => {
+    const q = Math.floor(s / v); s %= v; return `<div><b>${q}</b>${n}</div>`;
+  });
+  $("#count").innerHTML = parts.join("");
+}
+tick(); setInterval(tick, 1000);
+
+$("#wa").onclick = e => {
+  e.preventDefault();
+  if (CONFIG.whatsapp) open("https://wa.me/" + CONFIG.whatsapp, "_blank", "noopener");
+  else $("#wamsg").textContent = "Demo mode: add your WhatsApp number to switch this on.";
+};
+
+function handleForm(form, success) {
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const msg = $(".msg", form), button = $("button", form);
+    const fields = [...form.querySelectorAll("input,textarea")];
+    fields.forEach(f => { f.value = f.value.trim(); f.setAttribute("aria-invalid", !f.checkValidity()); });
+    const bad = fields.find(f => !f.checkValidity());
+    if (bad) { msg.textContent = `Check the ${bad.name} field: ${bad.validationMessage}`; bad.focus(); return; }
+    if (!CONFIG.formEndpoint) { msg.textContent = "Demo mode: your details are valid but were not sent or saved."; return; }
+    button.disabled = true;
+    msg.textContent = "Sending…";
+    try {
+      const data = new FormData(form); data.append("form", form.id);
+      const r = await fetch(CONFIG.formEndpoint, {method:"POST", body:data, headers:{Accept:"application/json"}});
+      if (!r.ok) throw new Error();
+      form.reset(); msg.textContent = success;
+    } catch { msg.textContent = "That didn’t send. Please try again or email us."; }
+    button.disabled = false;
+  };
+}
+handleForm($("#signup"), "You’re on the list.");
+handleForm($("#enquiry"), "Enquiry sent. We’ll be in touch.");
+
+// Advanced interactions
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const accents = ["#ff9f1c", "#ff5a61", "#a6e22e"];
+function pick(i) {
+  document.documentElement.style.setProperty("--mango", accents[i]);
+  document.documentElement.style.setProperty("--coral", accents[i]);
+  [...$("#trio").children].forEach((b, n) => { b.classList.toggle("on", n === i); b.style.order = n === i ? 1 : (n - i + 3) % 3 === 1 ? 2 : 0; });
+  [...$("#picks").children].forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+}
+$("#picks").innerHTML = PRODUCTS.map(p => `<button>${p.name}</button>`).join("");
+[...$("#picks").children].forEach((b, i) => b.onclick = () => pick(i));
+pick(1);
+$("#tape").textContent = "ORANGE ✦ COLA ✦ LEMON-LIME ✦ LAUNCHING 2027 ✦ ".repeat(8);
+$("#moods").onclick = e => {
+  const i = e.target.dataset.i;
+  if (i === undefined) return;
+  [...$("#moods").children].forEach(b => b.setAttribute("aria-pressed", b === e.target));
+  $("#result").innerHTML = card(PRODUCTS[i]);
+};
+
+addEventListener("scroll", () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $("#bar").style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+}, {passive:true});
+
+if (!calm) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } }));
+  $$("#home section:not(.hero) h2, .card, .steps li, .art").forEach(el => { el.classList.add("js-r"); io.observe(el); });
+
+  $$("#cards .card").forEach(c => {
+    c.onpointermove = e => {
+      if (e.pointerType !== "mouse") return;
+      const r = c.getBoundingClientRect();
+      c.style.transform = `perspective(800px) rotateY(${((e.clientX - r.left) / r.width - .5) * 10}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 8}deg)`;
+    };
+    c.onpointerleave = () => c.style.transform = "";
+  });
+
+  const cv = $("#fizz"), g = cv.getContext("2d");
+  const size = () => { cv.width = innerWidth; cv.height = innerHeight; };
+  size(); addEventListener("resize", size);
+  const dots = Array.from({length:45}, () => ({x:Math.random(), y:Math.random(), r:1 + Math.random() * 4, v:.0004 + Math.random() * .0012}));
+  (function draw() {
+    g.clearRect(0, 0, cv.width, cv.height);
+    g.strokeStyle = "#fff";
+    dots.forEach(d => {
+      d.y = d.y < 0 ? 1 : d.y - d.v;
+      g.beginPath(); g.arc(d.x * cv.width, d.y * cv.height, d.r, 0, 7); g.stroke();
+    });
+    requestAnimationFrame(draw);
+  })();
+}
+</script>
+</body>
+</html>
